@@ -20,7 +20,7 @@ def save_obj(file_path, obj):
     except Exception as e:
         raise CustomerException(e, sys)
 
-def evaluate_model(X_train, y_train, X_test, y_test, models,params):
+def evaluate_model(X_train, y_train, X_test, y_test, models, params):
     try:
         report = {}
 
@@ -28,8 +28,11 @@ def evaluate_model(X_train, y_train, X_test, y_test, models,params):
             model = list(models.values())[i]
             param = params[list(models.keys())[i]]
 
-            gs = GridSearchCV(model, param, cv=cv , n_jobs=n_jobs, verbose= verbose)
+            gs = GridSearchCV(model, param, cv=3)
             gs.fit(X_train, y_train)
+
+            model.set_params(**gs.best_params_)
+            model.fit(X_train, y_train)
 
             # model.fit(X_train, y_train)
 
